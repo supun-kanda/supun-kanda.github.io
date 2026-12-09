@@ -1,4 +1,4 @@
-baseURL = 'https://example.org/'   # change to https://<user>.github.io/<repo>/ when deploying
+baseURL = 'https://supun-kanda.github.io/'   # change to https://<user>.github.io/<repo>/ when deploying
 locale = 'en-us'
 title = 'Zup Blog'
 theme = 'lightbi-hugo'
