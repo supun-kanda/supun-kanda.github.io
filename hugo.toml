@@ -1,0 +1,51 @@
+baseURL = 'https://example.org/'   # change to https://<user>.github.io/<repo>/ when deploying
+locale = 'en-us'
+title = 'Zup Blog'
+theme = 'lightbi-hugo'
+summaryLength = 30
+enableRobotsTXT = true
+ignoreLogs = ['warning-goldmark-raw-html']
+
+[markup.goldmark.renderer]
+  unsafe = true   # allow raw HTML (<audio>, <video>, <iframe>) in Markdown
+
+[params]
+  homepageLayout = "blog"        # "blog" lists posts on the home page; "profile" shows an intro card
+  mainSections = ["blog"]        # posts live in content/blog/
+  selfHosted = true
+  dateFormat = "02 January 2006"
+  description = "Notes and posts."
+  previewCardImagePlacement = "none"
+  hidePostImage = false
+  socialShare = false
+  showRelatedPosts = true
+  readingTime = true
+  rss = true
+  tagSubtitle = "Posts and notes grouped by tag."
+
+[params.author]
+  name = "Supun"
+
+[pagination]
+  pagerSize = 9
+
+[[menu.main]]
+  name = "Home"
+  url = "/"
+  weight = 1
+[[menu.main]]
+  name = "Blog"
+  url = "/blog/"
+  weight = 2
+[[menu.main]]
+  name = "Notes"
+  url = "/notes/"
+  weight = 3
+[[menu.main]]
+  name = "Tags"
+  url = "/tags/"
+  weight = 4
+[[menu.main]]
+  name = "About"
+  url = "/about/"
+  weight = 5
