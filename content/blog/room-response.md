@@ -29,6 +29,18 @@ The idea is simple. Play a known sound through the speakers, record it at my lis
 
 As a bonus, I can take any dry recording and hear what it sounds like in my room.
 
+## Why not just use REW?
+
+Fair question. REW is free, and it's better tested than anything I'll write. But doing it in Python gives me three things.
+
+**I can hear my room, not just see it.** The impulse response holds everything the room does: the modes, the reflections and the reverb. Convolve a dry track with it and I hear the boomy bass notes and the smeared transients for myself. After treatment, I can play the same track through the old and new impulse responses and compare by ear. REW only shows me graphs.
+
+**I understand what I'm measuring.** The sweep, the inverse filter and the smoothing are all mine. So when a curve looks wrong, I can tell whether it's the room, the mic or my method.
+
+**It's repeatable and reusable.** The whole measurement is code in git. After the panels go up, I rerun the same notebook and get a fair before-and-after. And the impulse response is just an array, so I can reuse it in my convolution experiments, or to add real room sound to audio for my research.
+
+One tip: listen to the convolved audio on headphones. On the speakers, the room gets added twice.
+
 ## Component Diagram
 
 <iframe frameborder="0" style="width:100%;height:563px;" src="https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=xyz.xml&dark=auto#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"></iframe>
@@ -106,7 +118,7 @@ y = x * h
 
 where `*` is convolution and h is the impulse response. h holds everything: the direct sound, every reflection, and the decay.
 
-To get h back, I convolve the recording with an **inverse sweep**. That's the sweep reversed in time, with a decaying envelope:
+To get h back, I convolve the recording with an **inverse sweep**, a method from Angelo Farina [[1]](#references). That's the sweep reversed in time, with a decaying envelope:
 
 ```python
 L = T / np.log(f2 / f1)
@@ -200,3 +212,16 @@ Simulated Output:
 - Add a waterfall plot to see how long each bass frequency rings.
 - Decide on corner bass traps based on the measurement, not on guesses. - As HS5s are not great at low frequencies, currently considering as a low priority
 - Get a calibrated measurement mic eventually, so the absolute curve is trustworthy too.
+
+## Notebook
+
+All the code for this post, from generating the sweep to the drum simulation, is in one Jupyter notebook:
+
+[impulse-response.ipynb on GitHub](https://github.com/supun-kanda/mir_research/blob/main/experiments/room-response/impulse-response.ipynb)
+
+## References
+
+1. A. Farina, "Simultaneous Measurement of Impulse Response and Distortion with a Swept-Sine Technique," presented at the 108th AES Convention, Paris, February 2000, Preprint 5093.
+2. [python-sounddevice documentation](https://python-sounddevice.readthedocs.io/): playing and recording audio from Python, including `playrec`.
+3. [`scipy.signal.fftconvolve`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.fftconvolve.html): the FFT-based convolution used for the impulse response and the room simulation.
+4. [Room EQ Wizard (REW)](https://www.roomeqwizard.com/): free room acoustics measurement software.
