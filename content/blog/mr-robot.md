@@ -2,7 +2,7 @@
 title: "Mr. Robot - 405 Method not allowed - Re-imagining Sounds"
 date: 2026-12-23
 description: "Rebuilding the sound design of a Mr. Robot chase scene with foley, room responses and environment buses."
-tags: ["music", "sound design"]
+tags: ["sound design"]
 draft: false
 ---
 
@@ -12,7 +12,7 @@ I took a chase scene from Mr. Robot and rebuilt its sound from scratch. Elliot a
 
 Here's my version:
 
-{{< youtube tlk-ejX3-KE >}}
+{{< youtube rmiNPcriXdg >}}
 
 And the original, for reference:
 
@@ -20,11 +20,13 @@ And the original, for reference:
 
 In this post I go through why I picked this scene, how I recorded the foley, how I set up the project so each room sounds like a room, and what's in each environment. I've added a playback for each recorded sound along the way.
 
+I've uploaded all my recorded sounds to Freesound on my [pbnj9 profile](https://freesound.org/people/pbnj9/), so anyone in the community can use them in their own work.
+
 ## Why this scene
 
 - It's intense.
 - There are no dialogues, so the sound has to carry the whole thing.
-- I felt the sound design could be re-imagined.
+- I felt the sound design could be re-imagined after noticing some things to improve on as noted below.
 
 ## What I wanted to change
 
@@ -34,11 +36,7 @@ A few things in the original didn't sit right with me.
 - **Sirens outside should be filtered.** When the police sirens are outside and we're inside, they should go through a low-pass filter (LPF). Walls and windows eat the highs.
 - **Closer sounds should be louder.** Whatever is near the camera should be the most prominent.
 - **Outside should echo.** The far buildings should give a low-feedback echo on the street.
-
-For the music, I kept it simple:
-
-- When there's movement, a fast beat.
-- When there's tension, a bass line.
+- **Lots of Diffrent environments** There were more than five environments during the first 2 minutes of the clip. In addition, some environments had two sides separated from windows which naturally cuts higher frequencies. So, it's fun to design the sounds too.
 
 ## Assumptions
 
@@ -47,16 +45,19 @@ Footsteps depend a lot on the shoes, so I had to make a call on what everyone is
 - The guards are wearing deck shoes.
 - Elliot is wearing rubber sole shoes, based on the picture below.
 
-{{< figure src="/images/mr-robot/elliot-shoes.jpg" alt="Elliot sitting in a corridor" caption="Elliot's shoes" width="70%" >}}
+{{< figure src="/images/mr-robot/elliot-shoes.jpg" alt="Elliot's shoes" caption="Elliot's shoes" width="70%" >}}
 
 ## Recording
 
-The initial plan was to use footstep samples with triggers. But there was no separate sound track for the footsteps, and the music was masking them. Lining up samples by hand would have been too manual, so it was easier to recreate them by recording.
+The initial plan was to use online footstep samples and trigger them against the original video. That turned out to be difficult, because the footsteps aren't always audible in the original soundtrack, so there's nothing to line the samples up with. It was easier to perform the footsteps as foley, matching the rhythm of the steps in the video.
 
-So the footsteps are foley throughout the scene:
+- **Elliot** wears running shoes, so his footsteps were recorded with Nike trainers.
+- **The guards and Darlene** wear boots, so theirs were recorded with hard-soled loafers.
+- **Elliot's bag** was filled with books and polythene to give it a richer sound.
 
-- **Deck shoes** for the guards and Darlene
-- **Running shoes** for Elliot
+In the lift scene the footsteps were recorded on a rug. Everything else was recorded on the tile floor shown in the picture.
+
+{{< figure src="/images/shoes-bags-rug.jpeg" alt="Foley props" caption="Foley props" width="50%" >}}
 
 From the story point of view, Elliot controls the flow and handles Darlene through the scene. Darlene is more or less the passenger in the chase. So Elliot has a lot of erratic breathing, while Darlene has a consistent, high heart rate breathing. I used a sample for Darlene, and recorded my own vocals for Elliot's breathing.
 
@@ -108,7 +109,7 @@ All the reverb and delay sends are **post fader, before pan**. The direct sound 
 
 ## Server room and corridor
 
-{{< figure src="/images/mr-robot/server-corridor.jpg" alt="Elliot and Darlene running down the corridor" caption="Server room and corridor" >}}
+{{< figure src="/images/mr-robot/server-corridor.jpg" alt="Server room and corridor" caption="Server room and corridor" >}}
 
 This room has a glass door and a concrete floor, which are both highly reflective. So the corridor has a moderate reverb.
 
@@ -116,26 +117,20 @@ Server rooms also have a particular noise on top of the AC, so I added that in f
 
 **Recorded**
 
-<!-- TODO: add static/audio/mr-robot/corridor-*.wav -->
-
-- Darlene: breathing and footsteps
-  <audio controls src="/audio/mr-robot/corridor-darlene.wav"></audio>
-- Elliot: breathing and footsteps
-  <audio controls src="/audio/mr-robot/corridor-elliot.wav"></audio>
-- Elliot's bag shaking
-  <audio controls src="/audio/mr-robot/corridor-bag-shake.wav"></audio>
-- Bag zip opening
-  <audio controls src="/audio/mr-robot/corridor-bag-zip.wav"></audio>
+- Guard yelling
+  <!-- <iframe frameborder="0" scrolling="no" src="https://freesound.org/embed/sound/iframe/888636/simple/small/" width="375" height="30"></iframe> -->
+  <audio controls src="/audio/guard-yell.wav"></audio>
 - Glass door pounding
-  <audio controls src="/audio/mr-robot/corridor-glass-door-pound.wav"></audio>
+  <!-- <iframe frameborder="0" scrolling="no" src="https://freesound.org/embed/sound/iframe/888631/simple/small/" width="375" height="30"></iframe> -->
+  <audio controls src="/audio/door-thump.wav"></audio>
 - Glass door lock rattling
-  <audio controls src="/audio/mr-robot/corridor-glass-door-rattle.wav"></audio>
+  <audio controls src="/audio/door-rattle.wav"></audio>
+  {{< figure src="/images/rattle-door.jpeg" alt="Glass door rattle" caption="Glass door rattle" width="50%" >}}
 
 **Downloaded**
 
 *Server room*
 
-<iframe frameborder="0" scrolling="no" src="https://freesound.org/embed/sound/iframe/166024/simple/small/" width="375" height="30"></iframe>
 <iframe frameborder="0" scrolling="no" src="https://freesound.org/embed/sound/iframe/614479/simple/small/" width="375" height="30"></iframe>
 <iframe frameborder="0" scrolling="no" src="https://freesound.org/embed/sound/iframe/652477/simple/small/" width="375" height="30"></iframe>
 
@@ -156,7 +151,7 @@ Server rooms also have a particular noise on top of the AC, so I added that in f
 
 ## Lift hallway
 
-{{< figure src="/images/mr-robot/lift-hallway.jpg" alt="The lift hallway" caption="Lift hallway" >}}
+{{< figure src="/images/mr-robot/lift-hallway.jpg" alt="Lift hallway" caption="Lift hallway" >}}
 
 This one is a comparatively small hallway, and the floor has a canvas carpet. That changes the footsteps for all three people, so I recorded them on a rug.
 
@@ -164,20 +159,19 @@ The AC noise is the background. The lift approaching sound is automated so it ge
 
 The sequence at the lift stop goes: lift opens, steps, door closes, and the guard sighs.
 
-**Recorded**
+My own room has dimensions similar to this hallway, so I used its acoustics here. I convolved the raw ground recording with the impulse response I measured in my room (see [Measuring Room response](/blog/room-response/)), which gives the sound as it would be heard in that space. In the final mix, this in-room version is blended with the dry signal.
 
-<!-- TODO: add static/audio/mr-robot/lift-*.wav -->
+*Raw (dry) recording*
 
-- Darlene: breathing and footsteps
-  <audio controls src="/audio/mr-robot/lift-darlene.wav"></audio>
-- Elliot: breathing and footsteps
-  <audio controls src="/audio/mr-robot/lift-elliot.wav"></audio>
-- Elliot's bag shaking
-  <audio controls src="/audio/mr-robot/lift-bag-shake.wav"></audio>
-- Guard footsteps
-  <audio controls src="/audio/mr-robot/lift-guard-footsteps.wav"></audio>
-- Guard sigh
-  <audio controls src="/audio/mr-robot/lift-guard-sigh.wav"></audio>
+<audio controls src="/audio/mr-robot-ground-raw.wav"></audio>
+
+*My room's impulse response*
+
+<audio controls src="/audio/room-ir.wav"></audio>
+
+*Convolved with my room's impulse response*
+
+<audio controls src="/audio/mr-robot-in-room.wav"></audio>
 
 **Downloaded**
 
@@ -198,7 +192,7 @@ The sequence at the lift stop goes: lift opens, steps, door closes, and the guar
 
 ## Fire exit stairway
 
-{{< figure src="/images/mr-robot/fire-exit-stairs.jpg" alt="The fire exit stairway" caption="Fire exit stairway" >}}
+{{< figure src="/images/mr-robot/fire-exit-stairs.jpg" alt="Fire exit stairway" caption="Fire exit stairway" >}}
 
 By the looks of it, this is the fire exit stairway. It has metal fences and concrete steps, and both are highly reflective. Being more than four storeys, it's also a large hall vertically.
 
@@ -206,41 +200,30 @@ So everything here goes through a heavy reverb. I used a plate reverb and a dela
 
 **Recorded**
 
-<!-- TODO: add static/audio/mr-robot/stairs-*.wav -->
-
-- Darlene: breathing and footsteps
-  <audio controls src="/audio/mr-robot/stairs-darlene.wav"></audio>
-- Elliot: breathing and footsteps
-  <audio controls src="/audio/mr-robot/stairs-elliot.wav"></audio>
+- Darlene: footsteps
+  <!-- <iframe frameborder="0" scrolling="no" src="https://freesound.org/embed/sound/iframe/888629/simple/small/" width="375" height="30"></iframe> -->
+  <audio controls src="/audio/darlene-footsteps-fireexit.wav"></audio>
+- Elliot: breathing
+  <!-- <iframe frameborder="0" scrolling="no" src="https://freesound.org/embed/sound/iframe/888632/simple/small/" width="375" height="30"></iframe> -->
+  <audio controls src="/audio/elliot-breathing-fireexit.wav"></audio>
+- Elliot: footsteps
+  <!-- <iframe frameborder="0" scrolling="no" src="https://freesound.org/embed/sound/iframe/888634/simple/small/" width="375" height="30"></iframe> -->
+  <audio controls src="/audio/elliot-footsteps-fireexit.wav"></audio>
 - Elliot's bag shaking
-  <audio controls src="/audio/mr-robot/stairs-bag-shake.wav"></audio>
+  <!-- <iframe frameborder="0" scrolling="no" src="https://freesound.org/embed/sound/iframe/888628/simple/small/" width="375" height="30"></iframe> -->
+  <audio controls src="/audio/bag-fireexit.wav"></audio>
 - Touching the metal fence
-  <audio controls src="/audio/mr-robot/stairs-metal-fence.wav"></audio>
+  <!-- <iframe frameborder="0" scrolling="no" src="https://freesound.org/embed/sound/iframe/888637/simple/small/" width="375" height="30"></iframe> -->
+  <audio controls src="/audio/metal-fence-fireexit.wav"></audio>
+  {{< figure src="/images/metal-fense.jpeg" alt="Metal fence" caption="Metal fence" width="50%" >}}
 
 ## Ground floor
 
-{{< figure src="/images/mr-robot/ground-floor.jpg" alt="The ground floor lobby" caption="Ground floor" >}}
+{{< figure src="/images/mr-robot/ground-floor.jpg" alt="Ground floor" caption="Ground floor" >}}
 
 This is a moderately large hall with central AC running, and a large glass window facing the urban street.
 
 I imagined the rest. The AC noise and the traffic noise are in. Everything happening outside is low-pass filtered, because the windows and walls are sealed for the AC, and they suppress the higher frequencies.
-
-**Recorded**
-
-<!-- TODO: add static/audio/mr-robot/ground-*.wav -->
-
-- Darlene: breathing and footsteps
-  <audio controls src="/audio/mr-robot/ground-darlene.wav"></audio>
-- Elliot: breathing and footsteps
-  <audio controls src="/audio/mr-robot/ground-elliot.wav"></audio>
-- Elliot's bag shaking
-  <audio controls src="/audio/mr-robot/ground-bag-shake.wav"></audio>
-- Guard footsteps
-  <audio controls src="/audio/mr-robot/ground-guard-footsteps.wav"></audio>
-- Guard falling
-  <audio controls src="/audio/mr-robot/ground-guard-falling.wav"></audio>
-- Main door opening
-  <audio controls src="/audio/mr-robot/ground-main-door.wav"></audio>
 
 **Downloaded**
 
@@ -274,7 +257,7 @@ I imagined the rest. The AC noise and the traffic noise are in. Everything happe
 
 ## Fire exit, ground floor
 
-{{< figure src="/images/mr-robot/fire-exit-ground.jpg" alt="The fire exit passage on the ground floor" caption="Fire exit, ground floor" >}}
+{{< figure src="/images/mr-robot/fire-exit-ground.jpg" alt="Fire exit, ground floor" caption="Fire exit, ground floor" >}}
 
 I imagined this to be a small passage connected to the fire exit stairway from before. Being concrete, it's a small room with reflective walls.
 
@@ -282,18 +265,24 @@ The door rattle had to match the picture exactly, and I couldn't find a matching
 
 **Recorded**
 
-<!-- TODO: add static/audio/mr-robot/fire-exit-*.wav -->
-
-- Darlene: breathing
-  <audio controls src="/audio/mr-robot/fire-exit-darlene.wav"></audio>
 - Elliot: breathing
-  <audio controls src="/audio/mr-robot/fire-exit-elliot.wav"></audio>
-- Elliot's bag shaking
-  <audio controls src="/audio/mr-robot/fire-exit-bag-shake.wav"></audio>
-- Door rattle
-  <audio controls src="/audio/mr-robot/fire-exit-door-rattle.wav"></audio>
-- Guard yelling
-  <audio controls src="/audio/mr-robot/fire-exit-guard-yelling.wav"></audio>
+  <!-- <iframe frameborder="0" scrolling="no" src="https://freesound.org/embed/sound/iframe/888633/simple/small/" width="375" height="30"></iframe> -->
+  <audio controls src="/audio/elliot-breathing-ground.wav"></audio>
+- Guard letting go
+  <!-- <iframe frameborder="0" scrolling="no" src="https://freesound.org/embed/sound/iframe/888635/simple/small/" width="375" height="30"></iframe> -->
+  <audio controls src="/audio/guard-letgo-ground.wav"></audio>
+- Door rattle: wooden door
+  <!-- <iframe frameborder="0" scrolling="no" src="https://freesound.org/embed/sound/iframe/888639/simple/small/" width="375" height="30"></iframe> -->
+  <audio controls src="/audio/wooden-door.wav"></audio>
+  {{< figure src="/images/wooden-door.jpeg" alt="Wooden door" caption="Wooden door" width="50%" >}}
+- Door rattle: aluminium door
+  <!-- <iframe frameborder="0" scrolling="no" src="https://freesound.org/embed/sound/iframe/888630/simple/small/" width="375" height="30"></iframe> -->
+  <audio controls src="/audio/aluminium-door.wav"></audio>
+  {{< figure src="/images/aluminium-door.jpeg" alt="Aluminium door" caption="Aluminium door" width="50%" >}}
+<!-- - Aluminium door thump
+  <iframe frameborder="0" scrolling="no" src="https://freesound.org/embed/sound/iframe/888627/simple/small/" width="375" height="30"></iframe> -->
+- Door rattle: both combined
+  <audio controls src="/audio/mixed-door.wav"></audio>
 
 **Downloaded**
 
@@ -310,7 +299,7 @@ The door rattle had to match the picture exactly, and I couldn't find a matching
 
 ## Outside
 
-{{< figure src="/images/mr-robot/outside.jpg" alt="Elliot running down the street" caption="Outside" >}}
+{{< figure src="/images/mr-robot/outside.jpg" alt="Outside" caption="Outside" >}}
 
 In this scene Elliot starts running away into the distance, and the camera slowly rises above. The traffic noise and the city walla make up the soundscape, and as the camera rises, they slowly fade down.
 
@@ -318,14 +307,9 @@ The long rows of buildings help here too. They give a low-feedback delay, which 
 
 **Recorded**
 
-<!-- TODO: add static/audio/mr-robot/outside-*.wav -->
-
-- Elliot: footsteps
-  <audio controls src="/audio/mr-robot/outside-elliot.wav"></audio>
-- Guard 1 and 2: footsteps
-  <audio controls src="/audio/mr-robot/outside-guards-footsteps.wav"></audio>
-- Guard yelling
-  <audio controls src="/audio/mr-robot/outside-guard-yelling.wav"></audio>
+- Guard yelling "Stop!"
+  <!-- <iframe frameborder="0" scrolling="no" src="https://freesound.org/embed/sound/iframe/888638/simple/small/" width="375" height="30"></iframe> -->
+  <audio controls src="/audio/stop.wav"></audio>
 
 **Downloaded**
 
@@ -341,6 +325,11 @@ The long rows of buildings help here too. They give a low-feedback delay, which 
 *Urban walla*
 
 <iframe frameborder="0" scrolling="no" src="https://freesound.org/embed/sound/iframe/99813/simple/small/" width="375" height="30"></iframe>
+
+
+## Mastering
+
+The final mix was mastered to an integrated loudness of **-22 LUFS**, with the true peak capped at **-1.0 dBTP**. LUFS measures how loud the whole piece sounds over its full length, and the true peak ceiling stops any peak from clipping once the audio is converted or compressed for playback.
 
 
 ## References
